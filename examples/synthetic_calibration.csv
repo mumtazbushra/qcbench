@@ -1,0 +1,14 @@
+# SYNTHETIC data made by `qcbench synth calibration`. Not real measurements.
+analyte,concentration,signal
+Pb,0,0.0072
+Pb,2,0.0328
+Pb,5,0.0648
+Pb,10,0.1239
+Pb,20,0.2476
+Pb,40,0.5021
+Cd,0,0.0000
+Cd,2,0.0783
+Cd,5,0.2078
+Cd,10,0.4125
+Cd,20,0.8242
+Cd,40,1.6383
