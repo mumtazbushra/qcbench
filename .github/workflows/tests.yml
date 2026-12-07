@@ -1,0 +1,23 @@
+name: tests
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        python-version: ["3.9", "3.12"]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python-version }}
+      - name: Run tests
+        run: python -m unittest discover -s tests
+      - name: Run the examples
+        run: |
+          PYTHONPATH=src python -m qcbench lod --replicates examples/synthetic_blank_replicates.csv --calibration examples/synthetic_calibration.csv
+          PYTHONPATH=src python -m qcbench recovery examples/synthetic_recovery.csv
