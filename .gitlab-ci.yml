@@ -1,0 +1,8 @@
+image: python:3.12-slim
+
+test:
+  stage: test
+  script:
+    - python -m unittest discover -s tests
+    - PYTHONPATH=src python -m qcbench lod --replicates examples/synthetic_blank_replicates.csv --calibration examples/synthetic_calibration.csv
+    - PYTHONPATH=src python -m qcbench recovery examples/synthetic_recovery.csv
